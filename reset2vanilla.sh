@@ -80,10 +80,10 @@ TRASHITE_DIR=/usr/local/bin
         rm -rf "$Headcrab_Downgrader_Path"
         if [ -d "$FlatpakSteamInstallDir" ]; then
                cd $FlatpakSteamInstallDir/
-               echo "" &> "$FlatpakSteamInstallDir"/.steam-disable-steamrt64-client
+               rm "" &> "$FlatpakSteamInstallDir"/.steam-disable-steamrt64-client &> /dev/null
         else
                 cd $SteamInstallDir/
-                echo "" &> "$SteamInstallDir"/.steam-disable-steamrt64-client
+                rm "$SteamInstallDir"/.steam-disable-steamrt64-client &> /dev/null
             fi
                 revertsteam
             }
