@@ -27,17 +27,7 @@ TRASHITE_DIR="/usr/local/bin"
         read_os_release
         [ "$OS_ID" = "bazzite" ]
         }
-
-  confirm(){
-        local prompt="$1"
-        printf "%s [y/N] " "$prompt"
-        read -r reply
-        case "$reply" in
-            [Yy]|[Yy][Ee][Ss]) return 0 ;;
-            *) return 1 ;;
-        esac
-        }
-
+        
   checkfortrashitestupidity(){
     cd "$TRASHITE_DIR"/
     if [ -f "steam.save" ]; then
@@ -94,13 +84,9 @@ TRASHITE_DIR="/usr/local/bin"
       else
         echo "steam.cfg does not exist"
       fi
+        chmod 777 steam.sh
         rm steam.sh
-
-        if confirm "Remove Millennium (millennishit)?"; then
-          purgemillennishit
-        else
-          echo "Skipping Millennium Removal"
-        fi
+        purgemillennishit
         }
 
     purgemillennishit(){
@@ -118,6 +104,7 @@ TRASHITE_DIR="/usr/local/bin"
   PurgeHeadcrab(){
     echo "Bashing The Headcrab With A Cr0wbar.."
     resetlaunch
+    revertsteam
     echo "Headcrab Despawned Out Of The Enviroment Reloading Save.."
     wheresteam -exitsteam
     fixtrashite
