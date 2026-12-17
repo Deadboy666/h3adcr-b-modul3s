@@ -104,7 +104,6 @@ TRASHITE_DIR="/usr/local/bin"
   PurgeHeadcrab(){
     echo "Bashing The Headcrab With A Cr0wbar.."
     resetlaunch
-    revertsteam
     echo "Headcrab Despawned Out Of The Enviroment Reloading Save.."
     wheresteam -exitsteam
     fixtrashite
