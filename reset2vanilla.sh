@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -eu
 
-SteamInstallDir=$HOME/.steam/steam
-FlatpakSteamInstallDir=$HOME/.var/app/com.valvesoftware.Steam/.steam/steam
-FlatpakSLSsteamInstallDir=$HOME/.var/app/com.valvesoftware.Steam/.local/share/SLSsteam
-FlatpakSLSsteamConfigDir=$HOME/.var/app/com.valvesoftware.Steam/.config/SLSsteam
-SLSsteamInstallDir=$HOME/.local/share/SLSsteam
-SLSsteamConfigDir=$HOME/.config/SLSsteam
-Headcrab_Downgrader_Path=$HOME/.headcrab
-TRASHITE_DIR=/usr/local/bin
+SteamInstallDir="$HOME/.steam/steam"
+FlatpakSteamInstallDir="$HOME/.var/app/com.valvesoftware.Steam/.steam/steam"
+FlatpakSLSsteamInstallDir="$HOME/.var/app/com.valvesoftware.Steam/.local/share/SLSsteam"
+FlatpakSLSsteamConfigDir="$HOME/.var/app/com.valvesoftware.Steam/.config/SLSsteam"
+SLSsteamInstallDir="$HOME/.local/share/SLSsteam"
+SLSsteamConfigDir="$HOME/.config/SLSsteam"
+Headcrab_Downgrader_Path="$HOME/.headcrab"
+TRASHITE_DIR="/usr/local/bin"
 
   read_os_release(){
         local f
@@ -39,7 +39,7 @@ TRASHITE_DIR=/usr/local/bin
         }
 
   checkfortrashitestupidity(){
-    cd $TRASHITE_DIR/
+    cd "$TRASHITE_DIR"/
     if [ -f "steam.save" ]; then
       echo "Purging The Deprecated Methods"
       sudo rm {steam.save,steam}
@@ -79,10 +79,10 @@ TRASHITE_DIR=/usr/local/bin
   resetlaunch(){
         rm -rf "$Headcrab_Downgrader_Path"
         if [ -d "$FlatpakSteamInstallDir" ]; then
-               cd $FlatpakSteamInstallDir/
+               cd "$FlatpakSteamInstallDir"/
                rm "" &> "$FlatpakSteamInstallDir"/.steam-disable-steamrt64-client &> /dev/null
         else
-                cd $SteamInstallDir/
+                cd "$SteamInstallDir"/
                 rm "$SteamInstallDir"/.steam-disable-steamrt64-client &> /dev/null
             fi
                 revertsteam
