@@ -85,7 +85,7 @@ TRASHITE_DIR="/usr/local/bin"
         rm steam.sh
         purgemillennishit
         echo "Reverting Client Back To Vannila State.."
-        wheresteam -exitsteam
+        wheresteam -exitsteam &> /dev/null
         }
 
     purgemillennishit(){
