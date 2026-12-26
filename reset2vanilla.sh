@@ -1,12 +1,8 @@
 #!/usr/bin/env bash
-set -eu
 
 SteamInstallDir="$HOME/.steam/steam"
 FlatpakSteamInstallDir="$HOME/.var/app/com.valvesoftware.Steam/.steam/steam"
 FlatpakSLSsteamInstallDir="$HOME/.var/app/com.valvesoftware.Steam/.local/share/SLSsteam"
-FlatpakSLSsteamConfigDir="$HOME/.var/app/com.valvesoftware.Steam/.config/SLSsteam"
-SLSsteamInstallDir="$HOME/.local/share/SLSsteam"
-SLSsteamConfigDir="$HOME/.config/SLSsteam"
 Headcrab_Downgrader_Path="$HOME/.headcrab"
 TRASHITE_DIR="/usr/local/bin"
 
@@ -66,31 +62,35 @@ TRASHITE_DIR="/usr/local/bin"
                 echo "" &> /dev/null
             }
 
-  resetlaunch(){
-        rm -rf "$Headcrab_Downgrader_Path"
+  wheresteaminstall(){
+        rm -rf "$Headcrab_Downgrader_Path" &> /dev/null
         if [ -d "$FlatpakSteamInstallDir" ]; then
                cd "$FlatpakSteamInstallDir"/
-               rm "" &> "$FlatpakSteamInstallDir"/.steam-disable-steamrt64-client &> /dev/null
         else
                 cd "$SteamInstallDir"/
-                rm "$SteamInstallDir"/.steam-disable-steamrt64-client &> /dev/null
             fi
-                revertsteam
+               echo "" &> /dev/null
             }
 
     revertsteam(){
+      wheresteaminstall
       if [ -f steam.cfg ]; then
         rm steam.cfg
       else
         echo "steam.cfg does not exist"
       fi
+        rm .steam-disable-steamrt64-client &> /dev/null
+        touch .steam-enable-steamrt64-client &> /dev/null
         chmod 777 steam.sh
         rm steam.sh
         purgemillennishit
+        echo "Reverting Client Back To Vannila State.."
+        wheresteam -exitsteam
         }
 
     purgemillennishit(){
     echo "Searching For Millennium"
+    wheresteaminstall
       if [ -f "ubuntu12_32/libXtst.so.6" ]; then
         echo "Unlinking Millennium"
         rm "ubuntu12_32/libXtst.so.6"
@@ -103,11 +103,14 @@ TRASHITE_DIR="/usr/local/bin"
 
   PurgeHeadcrab(){
     echo "Bashing The Headcrab With A Cr0wbar.."
-    resetlaunch
-    echo "Headcrab Despawned Out Of The Enviroment Reloading Save.."
-    wheresteam -exitsteam
+    revertsteam
     fixtrashite
     }
+    
+main(){
+  echo "Headcrab Uninstaller"
+  PurgeHeadcrab
+  echo "Relaunch Steam Application In The Vannila State"
+}
 
-echo "Headcrab Uninstaller"
-PurgeHeadcrab
+main
